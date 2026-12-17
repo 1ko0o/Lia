@@ -291,23 +291,23 @@ struct VoiceAgentView: View {
                         Text(settingsManager.settings.backendDisplayName)
                             .font(.headline)
                             .foregroundColor(Theme.heading)
-                        Text("Say \"stop video\" to exit")
+                        Text("Di \"Detén el video\" para salir")
                             .font(.caption)
                             .foregroundColor(Theme.textSecondary)
                     }
                 } else if viewModel.agentState == .idle && settingsManager.settings.wakeWordEnabled {
                     VStack(spacing: 8) {
-                        Text("What can I see?")
+                        Text("¿En qué te ayudo?")
                             .font(.system(size: 30, weight: .bold, design: .rounded))
                             .foregroundColor(Theme.heading)
                         if viewModel.isVoiceReady {
-                            Text("Say \"\(settingsManager.settings.wakeWord)\" or tap the orb")
+                            Text("Di \"\(settingsManager.settings.wakeWord)\" o toca el círculo")
                                 .font(.subheadline)
                                 .foregroundColor(Theme.textSecondary)
                         } else {
                             HStack(spacing: 8) {
                                 ProgressView().tint(Theme.accent).scaleEffect(0.8)
-                                Text("Initializing voice…")
+                                Text("Iniciando reconocimiento de voz…")
                                     .font(.subheadline)
                                     .foregroundColor(Theme.textSecondary)
                             }
