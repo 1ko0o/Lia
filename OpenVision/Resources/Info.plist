@@ -6,7 +6,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>OpenVision</string>
+    <string>LÍA</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -95,15 +95,15 @@
 
     <!-- Microphone for voice input -->
     <key>NSMicrophoneUsageDescription</key>
-    <string>OpenVision needs microphone access to hear your voice commands and have conversations with the AI assistant.</string>
+    <string>Lía necesita el micrófono para escuchar tus comandos de voz y conversar contigo.</string>
 
     <!-- Camera for photo capture -->
     <key>NSCameraUsageDescription</key>
-    <string>OpenVision uses the camera to capture photos that the AI can analyze and describe.</string>
+    <string>Lía usa la cámara para capturar imágenes que la IA puede analizar y describir.</string>
 
     <!-- Speech recognition for wake word detection -->
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>OpenVision uses speech recognition to detect your wake word ("Ok Vision") and transcribe your voice commands.</string>
+    <string>Lía usa reconocimiento de voz para detectar “Hola Lía” y transcribir tus comandos.</string>
 
     <!-- Bluetooth for glasses connection -->
     <key>NSBluetoothAlwaysUsageDescription</key>

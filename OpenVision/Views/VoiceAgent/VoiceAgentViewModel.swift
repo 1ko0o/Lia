@@ -901,7 +901,7 @@ final class VoiceAgentViewModel: ObservableObject {
 
     /// Send command to AI backend
     private func sendCommand(_ command: String) async {
-        let lowerCommand = command.lowercased()
+        let lowerCommand = command.folding(options: .diacriticInsensitive, locale: Locale(identifier: "es-MX")).lowercased()
 
         // "Start taking notes": handled here, before any backend, so it works the same everywhere.
         if MeetingNotesLogic.isStartCommand(command) {
@@ -923,9 +923,10 @@ final class VoiceAgentViewModel: ObservableObject {
         // as a stop command and killed the session mid-question.
         let commandWords = Set(lowerCommand.split(whereSeparator: { !$0.isLetter }).map(String.init))
         let stopSingleWords: Set<String> = ["stop", "quiet", "silence", "enough"]
-        let stopPhrases = ["be quiet", "shut up", "ok stop", "okay stop", "stop talking", "stop it"]
+        let stopPhrases = ["be quiet", "shut up", "ok stop", "okay stop", "stop talking", "stop it", "deja de hablar"]
         let isStopCommand = (!commandWords.isDisjoint(with: stopSingleWords)
-                             || stopPhrases.contains { lowerCommand.contains($0) })
+                             || stopPhrases.contains { lowerCommand.contains($0) }
+                             || ["silencio", "callate", "detente"].contains(lowerCommand.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))))
                              && !lowerCommand.contains("video") && !lowerCommand.contains("stream")
 
         if isStopCommand {
@@ -950,14 +951,14 @@ final class VoiceAgentViewModel: ObservableObject {
 
         // Check for live video mode commands
         let startLiveKeywords = ["start video stream", "start live video", "start video", "start streaming",
-                                 "enable video", "live mode", "go live", "video mode"]
+                                 "enable video", "live mode", "go live", "video mode", "inicia video", "activa video", "inicia el video", "activa el video"]
 
         let isStartLiveCommand = startLiveKeywords.contains { lowerCommand.contains($0) }
         // Fuzzy stop match: any "video"/"stream" phrase with a stop-like word. Tolerates Apple STT
         // dropping the leading 's' ("stop video" → "top video"), which previously sailed past the
         // exact-keyword list and got sent to the model as a question instead of ending the mode.
         let mentionsVideo = lowerCommand.contains("video") || lowerCommand.contains("stream")
-        let stopWords = ["stop", "top ", "end ", "exit", "disable", "close", "quit", "turn off"]
+        let stopWords = ["stop", "top ", "end ", "exit", "disable", "close", "quit", "turn off", "deten", "detiene", "para el", "apaga", "termina", "cierra"]
         let isStopLiveCommand = mentionsVideo && stopWords.contains { lowerCommand.contains($0) }
 
         // Handle live video mode commands
@@ -1039,7 +1040,7 @@ final class VoiceAgentViewModel: ObservableObject {
                             "capture a photo", "capture photo", "snap a photo", "snap a picture",
                             "what do you see", "what are you looking at", "look at this",
                             "what's in front of me", "describe what you see", "what is this",
-                            "what am i looking at", "can you see"]
+                            "what am i looking at", "can you see", "toma una foto", "toma foto", "captura una foto", "que ves", "que estas viendo", "mira esto", "que es esto", "describe lo que ves", "que tengo enfrente", "que estoy viendo", "lee esta etiqueta", "lee este documento"]
 
         let isPhotoCommand = photoKeywords.contains { lowerCommand.contains($0) }
 
@@ -1728,9 +1729,10 @@ final class VoiceAgentViewModel: ObservableObject {
 
                 // Stop-video is an urgent control command, so act on a streaming transcript as
                 // soon as the phrase is recognizable. Conversation resets still require finality.
-                let lowerText = text.lowercased()
+                let lowerText = text.folding(options: .diacriticInsensitive, locale: Locale(identifier: "es-MX")).lowercased()
                 let stopKeywords = ["stop video", "stop streaming", "stop live", "end video",
                                    "exit video", "disable video", "stop the video", "end live",
+                                   "deten el video", "deten video", "detiene el video", "para el video", "apaga el video", "termina el video", "cierra el video",
                                    "स्टॉप", "वीडियो बंद", "बंद करो", "रुको"]
                 if self.isLiveVideoMode && stopKeywords.contains(where: { lowerText.contains($0) }) {
                     print("[VoiceAgent] Stop command detected in transcription: \(text)")
@@ -1792,12 +1794,12 @@ final class VoiceAgentViewModel: ObservableObject {
         let triggers = [
             "take a picture of this", "take a photo of this", "take a picture", "take a photo",
             "take photo", "take picture", "capture a photo", "capture photo", "snap a photo",
-            "snap a picture", "go ahead and take"
+            "snap a picture", "go ahead and take", "toma una foto", "toma foto", "captura una foto"
         ]
         for t in triggers { s = s.replacingOccurrences(of: t, with: " ") }
         s = s.replacingOccurrences(of: "  ", with: " ").trimmingCharacters(in: .whitespacesAndNewlines)
         // Trim leftover connective prefixes left after removing the trigger ("...and tell me…").
-        for prefix in ["and ", "of this ", "of ", "please "] {
+        for prefix in ["and ", "of this ", "of ", "please ", "y ", "por favor "] {
             while s.hasPrefix(prefix) { s = String(s.dropFirst(prefix.count)) }
         }
         s = s.trimmingCharacters(in: CharacterSet(charactersIn: " ,.?!"))

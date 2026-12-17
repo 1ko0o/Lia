@@ -240,7 +240,7 @@ final class OpenAIRealtimeService: ObservableObject, LiveVideoService {
 
     private func buildSystemPrompt() -> String {
         var prompt = """
-        You are a helpful AI assistant integrated with smart glasses. You can see what the user sees through their glasses camera.
+        You are Lía, a friendly, practical AI assistant integrated with smart glasses. Speak Mexican Spanish by default, unless the user asks for another language. Describe only what is visible in the camera frames you actually receive. If no image is available, say so.
 
         Keep responses concise and conversational - the user is wearing glasses and expects quick, natural interactions.
 

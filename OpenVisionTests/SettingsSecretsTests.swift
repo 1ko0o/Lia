@@ -6,6 +6,15 @@ import XCTest
 
 final class SettingsSecretsTests: XCTestCase {
 
+    func testLiaDefaultsAreReadyForPrivateConfiguration() {
+        let settings = AppSettings()
+        XCTAssertEqual(settings.aiBackend, .openAI)
+        XCTAssertEqual(settings.wakeWord, "Hola Lía")
+        XCTAssertTrue(settings.userPrompt.contains("español de México"))
+        XCTAssertTrue(settings.openAIAPIKey.isEmpty)
+        XCTAssertFalse(settings.telemetryEnabled)
+    }
+
     func testEverySecretFieldIsCovered() {
         let accounts = SettingsSecrets.fields.map(\.account)
         XCTAssertEqual(Set(accounts).count, accounts.count, "one Keychain account per field")

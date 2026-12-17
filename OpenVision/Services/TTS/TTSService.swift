@@ -50,8 +50,8 @@ final class TTSService: NSObject, ObservableObject {
             return voice
         }
 
-        // Fall back to default English voice
-        return AVSpeechSynthesisVoice(language: "en-US")
+        // Prefer Mexican Spanish; keep a Spanish fallback for devices without that voice.
+        return AVSpeechSynthesisVoice(language: "es-MX") ?? AVSpeechSynthesisVoice(language: "es-ES")
     }
 
     /// Get all available voices for a language

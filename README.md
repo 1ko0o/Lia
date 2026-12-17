@@ -2,7 +2,9 @@
   <img src="docs/images/banner.png" alt="OpenVision Banner" width="100%"/>
 </p>
 
-<h1 align="center">OpenVision</h1>
+<h1 align="center">LÍA</h1>
+
+> LÍA es una adaptación experimental de OpenVision (licencia MIT). Consulta [la guía de puesta en marcha](LIA-SETUP.md) para los comandos en español y la instalación desde Windows. El código original y su documentación se conservan abajo.
 
 <p align="center">
   The open-source iOS app connecting Meta Ray-Ban smart glasses to AI assistants — cloud or fully on-device.
