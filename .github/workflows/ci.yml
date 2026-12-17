@@ -27,7 +27,9 @@ env:
 jobs:
   build:
     name: Build app + tests (iOS device, unsigned)
-    runs-on: macos-26
+    # Standard Intel runner: still cross-compiles for generic arm64 iOS devices.
+    # Avoid the arm64 hosted-runner capacity issue observed on both prior attempts.
+    runs-on: macos-26-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
