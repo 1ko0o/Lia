@@ -66,7 +66,7 @@ struct VoiceSettingsView: View {
                         Text("Wake Phrase")
                             .font(.caption)
                             .foregroundColor(.secondary)
-                        TextField("Ok Vision", text: $settingsManager.settings.wakeWord)
+                        TextField("Hola Lía", text: $settingsManager.settings.wakeWord)
                             .autocorrectionDisabled()
                     }
                 }
@@ -242,7 +242,7 @@ struct VoiceSettingsView: View {
             } header: {
                 Text("Examples")
             } footer: {
-                Text("The wake word detection is flexible and will recognize variations like \"OK Vision\" or \"Okay Vision\".")
+                Text("La frase de activación predeterminada reconoce \"Hola Lía\" y \"Oye Lía\".")
             }
         }
         .navigationTitle("Voice Control")
@@ -254,10 +254,10 @@ struct VoiceSettingsView: View {
     private var samplePhrases: [String] {
         let wake = settingsManager.settings.wakeWord
         return [
-            "\(wake), what's the weather?",
-            "\(wake), take a photo",
-            "\(wake), remind me to...",
-            "\(wake), search for..."
+            "\(wake), ¿cómo está el clima?",
+            "\(wake), toma una foto",
+            "\(wake), recuérdame...",
+            "\(wake), busca..."
         ]
     }
 }

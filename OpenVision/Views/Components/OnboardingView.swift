@@ -141,11 +141,11 @@ private struct WelcomePage: View {
 
             // Title
             VStack(spacing: 8) {
-                Text("OpenVision")
+                Text("LÍA")
                     .font(.system(size: 42, weight: .bold))
                     .foregroundColor(.white)
 
-                Text("Your glasses. Your AI. Your rules.")
+                Text("Tu asistente, tus lentes, tu día.")
                     .font(.title3)
                     .foregroundColor(.white.opacity(0.7))
             }
@@ -170,7 +170,7 @@ private struct FeaturesPage: View {
         VStack(spacing: 32) {
             Spacer()
 
-            Text("Powerful Features")
+            Text("Conoce a Lía")
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
@@ -180,7 +180,7 @@ private struct FeaturesPage: View {
                     icon: "mic.fill",
                     color: .blue,
                     title: "Voice Control",
-                    description: "Say \"Ok Vision\" to activate. Hands-free interaction."
+                    description: "Di \"Hola Lía\" para activar el asistente."
                 )
 
                 FeatureRow(
@@ -264,7 +264,7 @@ private struct SetupPage: View {
         VStack(spacing: 32) {
             Spacer()
 
-            Text("Quick Setup")
+            Text("Configuración inicial")
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
@@ -273,7 +273,7 @@ private struct SetupPage: View {
                 SetupStep(
                     number: 1,
                     title: "Choose AI Backend",
-                    description: "OpenClaw for tools & tasks, or Gemini Live for conversation"
+                    description: "OpenAI para conversar y analizar fotos; otros motores disponibles."
                 )
 
                 SetupStep(
@@ -291,7 +291,7 @@ private struct SetupPage: View {
                 SetupStep(
                     number: 4,
                     title: "Start Talking",
-                    description: "Say \"Ok Vision\" and ask anything"
+                    description: "Di \"Hola Lía\" y haz una pregunta"
                 )
             }
             .padding(.horizontal, 24)
@@ -381,7 +381,7 @@ private struct GetStartedPage: View {
                     .foregroundColor(.white)
             }
 
-            Text("You're All Set!")
+            Text("¡Todo listo!")
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
@@ -400,7 +400,7 @@ private struct GetStartedPage: View {
                     hasCompletedOnboarding = true
                 }
             } label: {
-                Text("Get Started")
+                Text("Comenzar")
                     .font(.headline)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)

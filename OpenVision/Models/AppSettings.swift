@@ -163,7 +163,7 @@ struct AppSettings: Codable, Equatable {
     // MARK: - AI Backend Selection
 
     /// Which AI backend to use
-    var aiBackend: AIBackendType = .openClaw
+    var aiBackend: AIBackendType = .openAI
 
     // MARK: - OpenClaw Configuration
 
@@ -265,8 +265,8 @@ struct AppSettings: Codable, Equatable {
 
     // MARK: - Voice Settings
 
-    /// Wake word phrase (default: "Ok Vision")
-    var wakeWord: String = "Ok Vision"
+    /// Default activation phrase for LÍA.
+    var wakeWord: String = Constants.Voice.defaultWakeWord
 
     /// Whether wake word detection is enabled (OpenClaw mode only)
     var wakeWordEnabled: Bool = true
@@ -320,7 +320,7 @@ struct AppSettings: Codable, Equatable {
     // MARK: - AI Customization
 
     /// Custom instructions appended to AI system prompt
-    var userPrompt: String = ""
+    var userPrompt: String = "Eres Lía, una asistente cercana, natural, honesta y práctica. Habla en español de México por defecto; adapta tu tono al contexto, evita repetir preguntas innecesarias y reconoce cuando no tienes información o acceso a algo."
 
     /// Key-value memories the AI can read and manage
     var memories: [String: String] = [:]
